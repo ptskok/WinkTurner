@@ -1,0 +1,5 @@
+{
+    "java.import.gradle.enabled": false,
+    "java.project.sourcePaths": ["app/src/main/java"],
+    "java.project.referencedLibraries": ["C:/Android/platforms/android-36/android.jar"]
+}

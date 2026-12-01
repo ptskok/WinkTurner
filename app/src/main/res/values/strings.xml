@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WinkTurner</string>
+    <string name="accessibility_description">Turns pages by tapping the screen when you wink. Also shows the floating WinkTurner control panel.</string>
+</resources>
