@@ -2,6 +2,10 @@ plugins {
     id 'com.android.application'
 }
 
+// On GitHub Actions these come from repository secrets; locally they are unset.
+def signingStoreFile = System.getenv('SIGNING_STORE_FILE')
+def buildNumber = System.getenv('GITHUB_RUN_NUMBER')
+
 android {
     namespace 'com.winkturner'
     compileSdk 36
@@ -11,13 +15,27 @@ android {
         applicationId 'com.winkturner'
         minSdk 30
         targetSdk 36
-        versionCode 1
-        versionName '0.1'
+        versionCode buildNumber ? buildNumber.toInteger() : 1
+        versionName buildNumber ? "0.1.${buildNumber}" : '0.1-local'
+    }
+
+    signingConfigs {
+        release {
+            if (signingStoreFile) {
+                storeFile file(signingStoreFile)
+                storePassword System.getenv('SIGNING_STORE_PASSWORD')
+                keyAlias System.getenv('SIGNING_KEY_ALIAS')
+                keyPassword System.getenv('SIGNING_STORE_PASSWORD')
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            // Fixed key on GitHub, so updates install over the previous version.
+            // Local release builds fall back to the debug key.
+            signingConfig signingStoreFile ? signingConfigs.release : signingConfigs.debug
         }
     }
 
